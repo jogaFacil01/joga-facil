@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Vendas Simples</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #e2e8f0;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 700px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+        text-align: center;
+        color: #1f2937;
+    }
+
+    .form {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    input {
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+
+    #produto {
+        flex: 2;
+    }
+
+    #valor {
+        flex: 1;
+    }
+
+    button {
+        background: #3b82f6;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        cursor: pointer;
+        border-radius: 5px;
+        font-size: 16px;
+        transition: background 0.3s;
+    }
+
+    button:hover {
+        background: #2563eb;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: center;
+    }
+
+    th {
+        background: #3b82f6;
+        color: white;
+    }
+
+    .total {
+        margin-top: 20px;
+        text-align: right;
+        font-size: 22px;
+        font-weight: bold;
+        color: #3b82f6;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Sistema de Vendas</h1>
+
+    <div class="form">
+        <input type="text" id="produto" placeholder="Produto">
+        <input type="number" id="valor" placeholder="Valor" step="0.01" min="0">
+        <button onclick="adicionarVenda()">Registrar</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Hora</th>
+                <th>Produto</th>
+                <th>Valor</th>
+            </tr>
+        </thead>
+        <tbody id="listaVendas"></tbody>
+    </table>
+
+    <div class="total">
+        Total: R$ <span id="total">0.00</span>
+    </div>
+</div>
+
+<script>
+let total = 0;
+
+// Permite adicionar venda pressionando Enter
+document.getElementById("valor").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") adicionarVenda();
+});
+document.getElementById("produto").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") adicionarVenda();
+});
+
+function adicionarVenda() {
+    const produto = document.getElementById("produto").value.trim();
+    const valor = parseFloat(document.getElementById("valor").value);
+
+    if (!produto || isNaN(valor) || valor <= 0) {
+        alert("Preencha produto e valor válidos.");
+        return;
+    }
+
+    const agora = new Date();
+    const hora = agora.toLocaleTimeString('pt-BR', { hour12: false });
+
+    const tabela = document.getElementById("listaVendas");
+    const linha = tabela.insertRow();
+
+    linha.insertCell(0).innerText = hora;
+    linha.insertCell(1).innerText = produto;
+    linha.insertCell(2).innerText = "R$ " + valor.toFixed(2);
+
+    total += valor;
+    document.getElementById("total").innerText = total.toFixed(2);
+
+    document.getElementById("produto").value = "";
+    document.getElementById("valor").value = "";
+    document.getElementById("produto").focus();
+}
+</script>
+
+</body>
+</html>
